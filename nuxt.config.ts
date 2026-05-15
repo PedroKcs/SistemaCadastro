@@ -4,4 +4,13 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   srcDir: 'app',
   modules: ['@nuxtjs/tailwindcss'],
+  runtimeConfig: {
+    public: {
+      supabaseUrl: process.env.SUPABASE_URL || '',
+      supabaseKey: process.env.SUPABASE_KEY || '',
+    },
+  },
+  build: {
+    transpile: ['@supabase/supabase-js'],
+  },
 })
