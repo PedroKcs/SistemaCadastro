@@ -17,7 +17,7 @@
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink to="/novo-cadastro" class="hover:text-primary-300 transition-colors">
+              <NuxtLink to="/NovoCadastro" class="hover:text-primary-300 transition-colors">
                 Novo Cadastro
               </NuxtLink>
             </li>

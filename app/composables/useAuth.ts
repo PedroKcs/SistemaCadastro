@@ -14,9 +14,6 @@ const initSupabase = () => {
   const supabaseUrl = config.public.supabaseUrl
   const supabaseKey = config.public.supabaseKey
 
-  console.log('Supabase URL:', supabaseUrl)
-  console.log('Supabase Key:', supabaseKey ? 'configurada' : 'não configurada')
-
   if (!supabaseUrl || !supabaseKey) {
     throw new Error('Supabase URL ou Key não configurados')
   }
@@ -79,13 +76,29 @@ export const useAuth = () => {
 
   const checkAuth = async () => {
     loading.value = true
+    error.value = null
 
     try {
       const client = initSupabase()
-      const { data } = await client.auth.getSession()
-      user.value = data.session?.user || null
+      const { data, error: sessionError } = await client.auth.getSession()
+      
+      if (sessionError) {
+        error.value = sessionError.message
+        user.value = null
+        return false
+      }
+
+      if (data.session?.user) {
+        user.value = data.session.user
+        return true
+      } else {
+        user.value = null
+        return false
+      }
     } catch (err: any) {
       error.value = err.message
+      user.value = null
+      return false
     } finally {
       loading.value = false
     }
