@@ -74,6 +74,32 @@ export const useAuth = () => {
     }
   }
 
+  const register = async (email: string, password: string) => {
+    loading.value = true
+    error.value = null
+
+    try {
+      const client = initSupabase()
+      const { data, error: authError } = await client.auth.signUp({
+        email,
+        password,
+      })
+
+      if (authError) {
+        error.value = authError.message
+        return false
+      }
+
+      user.value = data.user
+      return true
+    } catch (err: any) {
+      error.value = err.message || 'Erro ao criar conta'
+      return false
+    } finally {
+      loading.value = false
+    }
+  }
+
   const checkAuth = async () => {
     loading.value = true
     error.value = null
@@ -111,6 +137,7 @@ export const useAuth = () => {
     isAuthenticated,
     login,
     logout,
+    register,
     checkAuth,
   }
 }

@@ -9,6 +9,5 @@ import LoginForm from '~/components/LoginForm.vue'
 
 definePageMeta({
   layout: 'blank',
-  middleware: 'auth',
 })
 </script>
