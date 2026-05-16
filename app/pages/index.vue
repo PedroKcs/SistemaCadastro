@@ -10,7 +10,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import FuncionariosTable from '~/components/FuncionariosTable.vue'
 import LoadingState from '~/components/LoadingState.vue'
 import ErrorState from '~/components/ErrorState.vue'
@@ -21,12 +22,17 @@ definePageMeta({
   layout: 'default',
 })
 
+const route = useRoute()
 const { funcionarios, loading, error, fetchFuncionarios } = useFuncionarios()
 
 onMounted(async () => {
   await fetchFuncionarios()
 })
+
+// Recarrega a lista quando voltar para a página
+watch(() => route.path, async (newPath) => {
+  if (newPath === '/') {
+    await fetchFuncionarios()
+  }
+})
 </script>
-
-
-

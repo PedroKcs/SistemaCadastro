@@ -122,4 +122,16 @@ const handleSubmit = () => {
     })
   }
 }
+
+const resetForm = () => {
+  form.nome = ''
+  form.cargo = ''
+  form.email = ''
+  form.endereco = ''
+  form.salario = 0
+}
+
+defineExpose({
+  resetForm,
+})
 </script>
