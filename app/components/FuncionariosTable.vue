@@ -55,20 +55,12 @@
 
     <ConfirmDialog
       :is-open="showDeleteDialog"
-      title="Confirmar Exclusão"
-      message="Você realmente deseja deletar este funcionário? Esta ação pode ser desfeita nos próximos 5 segundos."
-      confirm-text="Sim, deletar"
+      title="Deletar Funcionário"
+      :message="`Tem certeza que deseja deletar o funcionário '${funcionarioToDelete?.nome}'? Esta ação não pode ser desfeita.`"
+      confirm-text="Deletar"
       cancel-text="Cancelar"
       @confirm="confirmDelete"
       @cancel="cancelDelete"
-    />
-
-    <UndoToast
-      :is-visible="showUndoToast"
-      :message="`${deletedFuncionario?.nome} foi deletado`"
-      :duration="5000"
-      @undo="undoDelete"
-      @expired="finalizeDelete"
     />
   </div>
 </template>
@@ -79,7 +71,6 @@ import { useFuncionarioStore } from '~/stores/funcionarioStore'
 import { useFuncionarios } from '~/composables/useFuncionarios'
 import { useToast } from '~/composables/useToast'
 import ConfirmDialog from '~/components/ConfirmDialog.vue'
-import UndoToast from '~/components/UndoToast.vue'
 import type { Funcionario } from '~/types/funcionario'
 
 interface Props {
@@ -89,13 +80,11 @@ interface Props {
 defineProps<Props>()
 
 const funcionarioStore = useFuncionarioStore()
-const { deleteFuncionario, restoreFuncionario } = useFuncionarios()
+const { deleteFuncionario } = useFuncionarios()
 const { success, error: showError } = useToast()
 
 const showDeleteDialog = ref(false)
-const showUndoToast = ref(false)
 const funcionarioToDelete = ref<Funcionario | null>(null)
-const deletedFuncionario = ref<Funcionario | null>(null)
 
 const handleEdit = (funcionario: Funcionario) => {
   funcionarioStore.setFuncionarioSelecionado(funcionario)
@@ -109,13 +98,13 @@ const handleDelete = (funcionario: Funcionario) => {
 const confirmDelete = async () => {
   if (!funcionarioToDelete.value) return
 
+  const nomeFuncionario = funcionarioToDelete.value.nome
   showDeleteDialog.value = false
-  deletedFuncionario.value = { ...funcionarioToDelete.value }
   
   const result = await deleteFuncionario(funcionarioToDelete.value.id)
   
   if (result) {
-    showUndoToast.value = true
+    success(`${nomeFuncionario} foi deletado com sucesso`)
   } else {
     showError('Erro ao deletar funcionário')
   }
@@ -126,30 +115,6 @@ const confirmDelete = async () => {
 const cancelDelete = () => {
   showDeleteDialog.value = false
   funcionarioToDelete.value = null
-}
-
-const undoDelete = async () => {
-  if (!deletedFuncionario.value) return
-
-  showUndoToast.value = false
-  
-  const result = await restoreFuncionario(deletedFuncionario.value)
-  
-  if (result) {
-    success('Funcionário restaurado com sucesso!')
-  } else {
-    showError('Erro ao restaurar funcionário')
-  }
-  
-  deletedFuncionario.value = null
-}
-
-const finalizeDelete = () => {
-  showUndoToast.value = false
-  if (deletedFuncionario.value) {
-    success('Funcionário deletado permanentemente')
-  }
-  deletedFuncionario.value = null
 }
 </script>
 

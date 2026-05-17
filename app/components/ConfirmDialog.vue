@@ -20,17 +20,17 @@
               variant="secondary"
               size="md"
               @click="onCancel"
+              class="border-2 border-primary-500 text-primary-500 bg-transparent hover:bg-primary-50"
             >
               {{ cancelText }}
             </Button>
             
-            <Button
-              variant="primary"
-              size="md"
+            <button
               @click="onConfirm"
+              class="px-6 py-2 bg-error-500 text-white rounded-lg hover:bg-error-600 transition-colors font-medium"
             >
               {{ confirmText }}
-            </Button>
+            </button>
           </div>
         </div>
       </div>

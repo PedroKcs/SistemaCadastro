@@ -1,5 +1,9 @@
 <template>
   <div class="p-8">
+    <div class="mb-6">
+      <BackButton />
+    </div>
+
     <div v-if="!loading" class="mb-8">
       <NuxtLink to="/" class="text-primary-500 hover:text-primary-600 transition-colors">
         ← Voltar
@@ -37,6 +41,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import BackButton from '~/components/BackButton.vue'
 import FormFuncionario from '~/components/FormFuncionario.vue'
 import LoadingState from '~/components/LoadingState.vue'
 import ConfirmDialog from '~/components/ConfirmDialog.vue'
@@ -80,7 +85,7 @@ const confirmEdit = async () => {
   if (result) {
     success('Funcionário atualizado com sucesso!')
     setTimeout(() => {
-      router.push('/')
+      router.push('/funcionarios')
     }, 1500)
   } else {
     showError('Erro ao atualizar funcionário')

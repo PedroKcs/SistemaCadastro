@@ -1,5 +1,9 @@
 <template>
   <div class="p-8">
+    <div class="mb-6">
+      <BackButton />
+    </div>
+
     <FormFuncionario 
       ref="formRef"
       :is-novo="true" 
@@ -10,6 +14,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import BackButton from '~/components/BackButton.vue'
 import FormFuncionario from '~/components/FormFuncionario.vue'
 import { useFuncionarios } from '~/composables/useFuncionarios'
 import { useToast } from '~/composables/useToast'
@@ -37,4 +42,3 @@ const handleSave = async (funcionario: Omit<Funcionario, 'id'>) => {
   }
 }
 </script>
-
